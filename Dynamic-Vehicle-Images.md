@@ -22,7 +22,7 @@ sensor:
         attribute_templates:
           entity_picture: >
             {% set image_number = '%03d' % ((now().second * 36 / 60) | round(0, 'floor')) %}
-            {{ '/local/3d_images/NLG_G1U_360e_' + image_number + '.png' }}
+            {{ '/local/3d_images/yourimageprefix' + image_number + '.png' }}
 ```
 
 **yourimageprefix should be the prefix before the number like NLG_G1U_360e_**
