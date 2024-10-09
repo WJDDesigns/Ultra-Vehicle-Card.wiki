@@ -1,4 +1,4 @@
-# 3D Rotating Vehicle Images
+# 360 Degree Vehicle Images
 
 This guide will help you set up dynamic 3D vehicle images in your **Ultra Vehicle Card** for Home Assistant, refreshing the images every 5 seconds.
 
