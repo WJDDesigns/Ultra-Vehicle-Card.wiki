@@ -14,7 +14,6 @@ First, you'll need to create a template sensor in your `configuration.yaml` that
     - platform: time_date
       display_options:
         - time
-   sensor:
      - platform: template
        sensors:
          dynamic_3d_image:
