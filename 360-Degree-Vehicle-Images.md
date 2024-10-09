@@ -7,8 +7,7 @@ First, you'll need to create a template sensor in your `configuration.yaml` that
 1. **Open** your `configuration.yaml` file.
 2. **Add** the following code to create the template sensor:
 
-```yaml
-sensor:
+```yamlsensor:
   - platform: time_date
     display_options:
       - time    
