@@ -9,20 +9,21 @@ First, you'll need to create a template sensor in your `configuration.yaml` that
 1. **Open** your `configuration.yaml` file.
 2. **Add** the following code to create the template sensor:
 
-   ```yaml
-   sensor:
-    - platform: time_date
-      display_options:
-        - time    
-    - platform: template
-      sensors:
-        dynamic_3d_image:
-          friendly_name: "Dynamic 3D Image"
-          value_template: "{{ now() }}"
-          attribute_templates:
-            entity_picture: >
-              {% set image_number = '%03d' % ((now().second * 36 / 60) | round(0, 'floor')) %}
-              {{ '/local/3d_images/yourimageprefix' + image_number + '.png' }}
+```yaml
+sensor:
+  - platform: time_date
+    display_options:
+      - time    
+  - platform: template
+    sensors:
+      dynamic_3d_image:
+        friendly_name: "Dynamic 3D Image"
+        value_template: "{{ now() }}"
+        attribute_templates:
+          entity_picture: >
+            {% set image_number = '%03d' % ((now().second * 36 / 60) | round(0, 'floor')) %}
+            {{ '/local/3d_images/NLG_G1U_360e_' + image_number + '.png' }}
+      ```
 
 **yourimageprefix should be the prefix before the number like NLG_G1U_360e_**
 
