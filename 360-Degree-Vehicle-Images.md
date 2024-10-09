@@ -42,7 +42,8 @@ Next, set up an automation that will force the sensor to update every 5 seconds.
        action:
          - service: homeassistant.update_entity
            target:
-             entity_id: sensor.dynamic_3d_image```
+             entity_id: sensor.dynamic_3d_image
+```
 
 This automation will trigger an update of the dynamic_3d_image sensor every 5 seconds.
 
