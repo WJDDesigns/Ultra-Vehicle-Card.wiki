@@ -1,1 +1,1 @@
-Welcome to the Ultra-Vehicle-Card wiki!
+# Welcome to the Ultra Vehicle Card wiki!
