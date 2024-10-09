@@ -13,18 +13,20 @@ First, you'll need to create a template sensor in your `configuration.yaml` that
    sensor:
     - platform: time_date
       display_options:
-        - time
-     - platform: template
-       sensors:
-         dynamic_3d_image:
-           friendly_name: "Dynamic 3D Image"
-           value_template: "{{ now() }}"  # Keeps the sensor refreshing
-           attribute_templates:
-             image: >
-               {% set image_number = '%03d' % ((now().second * 2 + now().millisecond / 500) % 36) %}
-               {{ '/local/3d_images/' + image_number + '.png' }}```
+        - time    
+    - platform: template
+      sensors:
+        dynamic_3d_image:
+          friendly_name: "Dynamic 3D Image"
+          value_template: "{{ now() }}"
+          attribute_templates:
+            entity_picture: >
+              {% set image_number = '%03d' % ((now().second * 36 / 60) | round(0, 'floor')) %}
+              {{ '/local/3d_images/yourimageprefix' + image_number + '.png' }}
 
 This sensor generates the URL for the 3D images based on the current seconds and milliseconds.
+
+**yourimageprefix should be the prefix before the number like NLG_G1U_360e_**
 
 ## Step 2: Set Up Automation to Update the Sensor
 
