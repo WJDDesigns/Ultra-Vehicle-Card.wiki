@@ -33,8 +33,8 @@ Next, set up an automation that will force the sensor to update every 5 seconds.
 
 1. **Add** the following code to your `automations.yaml` file to create the automation:
 
-   ```yaml
-   automation:
+```yaml
+automation:
      - alias: Update Dynamic Image Every 5 Seconds
        trigger:
          - platform: time_pattern
