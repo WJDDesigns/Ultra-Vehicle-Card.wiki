@@ -1,12 +1,92 @@
 This guide will walk you through the process of implementing dynamic vehicle images in Home Assistant for use with the Ultra Vehicle Card. By following these steps, you'll be able to create sensors that change their entity picture based on the status of various vehicle components, allowing you to display different images for open and closed states, as well as a main image when everything is closed.
 
+# Using the GUI
+
+## Using Home Assistant GUI to Create a Dynamic Vehicle Image for Ultra Vehicle Card
+
+This guide will walk you through the process of creating a dynamic vehicle image using Home Assistant's built-in image template feature through the GUI. This method is ideal for those who prefer not to edit YAML files directly.
+
 ## Prerequisites
 
 1. Home Assistant installed and running
-2. Basic knowledge of YAML configuration
+2. Access to the Home Assistant web interface
+3. Image files for each state of your vehicle components (e.g., `front_left_door_open.png`, `front_left_door_closed.png`, etc.)
+4. A main image of your vehicle when all components are closed (e.g., `vehicle_closed.png`)
+
+## Step 1: Prepare Your Images
+
+1. Create or obtain PNG images for each state of your vehicle components (open and closed).
+2. Create or obtain a main image of your vehicle with all components closed.
+3. Upload these images to your Home Assistant instance:
+   - In the Home Assistant web interface, go to Configuration > File editor
+   - Navigate to the `www` folder (create it if it doesn't exist)
+   - Upload your images to this folder
+
+## Step 2: Create the Image Template
+
+1. In the Home Assistant web interface, go to Configuration > Helpers
+2. Click the "Add Helper" button
+3. Choose "Image" from the list of helper types
+4. Fill in the form as follows:
+   - Name: "Vehicle Image"
+   - Icon: Choose an appropriate icon (e.g., mdi:car)
+   - Image URL: Leave this blank for now
+   - Use template: Check this box
+   - Template: Paste the following template:
+
+```jinja2
+{% if is_state('binary_sensor.front_left_door', 'on') %}
+  /local/front_left_door_open.png
+{% elif is_state('binary_sensor.front_right_door', 'on') %}
+  /local/front_right_door_open.png
+{% elif is_state('binary_sensor.back_left_door', 'on') %}
+  /local/back_left_door_open.png
+{% elif is_state('binary_sensor.back_right_door', 'on') %}
+  /local/back_right_door_open.png
+{% elif is_state('binary_sensor.trunk', 'on') %}
+  /local/trunk_open.png
+{% elif is_state('binary_sensor.hood', 'on') %}
+  /local/hood_open.png
+{% elif is_state('binary_sensor.fuel_door', 'on') %}
+  /local/fuel_door_open.png
+{% elif is_state('binary_sensor.front_left_window', 'on') %}
+  /local/front_left_window_open.png
+{% elif is_state('binary_sensor.front_right_window', 'on') %}
+  /local/front_right_window_open.png
+{% elif is_state('binary_sensor.back_left_window', 'on') %}
+  /local/back_left_window_open.png
+{% elif is_state('binary_sensor.back_right_window', 'on') %}
+  /local/back_right_window_open.png
+{% else %}
+  /local/vehicle_closed.png
+{% endif %}
+```
+
+5. Click "Create" to save the helper
+
+## Step 3: Verify Helper Creation
+
+1. Go to Developer Tools > States
+2. Search for your newly created helper (it should be `image.vehicle_image`)
+3. Verify that the `entity_picture` attribute of the helper is the correct image path based on the current state of your vehicle's components
+
+## Step 4: Configure Ultra Vehicle Card
+
+1. Open the Lovelace dashboard where you want to add or update your Ultra Vehicle Card
+2. Edit the Ultra Vehicle Card configuration
+3. Set the "Entity" to `image.vehicle_image`
+4. Make sure the card is configured to use the `entity_picture` attribute for displaying images
+
+# Manual Method (Legacy)
+
+## Prerequisites
+
+1. Home Assistant installed and running
+
 3. Access to your Home Assistant configuration files
 4. Image files for each state of your vehicle components (e.g., `front_left_door_open.png`, `front_left_door_closed.png`, etc.)
 5. A main image of your vehicle when all components are closed (e.g., `vehicle_closed.png`)
+
 
 ## Step 1: Prepare Your Images
 
